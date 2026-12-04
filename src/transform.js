@@ -28,7 +28,7 @@ export function toPublicServers(targets, { publicHost, hostOverrides = {}, hide 
     for (const inst of target?.AvailableInstances || []) {
       if (!/minecraft/i.test(`${inst.Module} ${inst.ModuleDisplayName}`)) continue;
       if (!inst.Running) continue;
-      const name = String(inst.FriendlyName || inst.InstanceName || '').slice(0, 64);
+      const name = String(inst.FriendlyName || inst.InstanceName || '').trim().slice(0, 64);
       if (!name || hidden.includes(name.toLowerCase()) || hidden.includes(String(inst.InstanceName).toLowerCase())) continue;
 
       const users = metric(inst, 'Active Users');

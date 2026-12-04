@@ -34,7 +34,7 @@ test('filtert gestoppte, Nicht-Minecraft- und versteckte Instanzen', () => {
   const out = toPublicServers([{ AvailableInstances: [
     inst({ Running: false }),
     inst({ Module: 'ADS', ModuleDisplayName: 'Application Deployment', FriendlyName: 'ADS' }),
-    inst({ FriendlyName: 'Testserver' }),
+    inst({ FriendlyName: 'Testserver ' }),
     inst({ FriendlyName: 'SMP-Server', ApplicationEndpoints: [{ DisplayName: 'Minecraft Server Address', Endpoint: '0.0.0.0:25571' }] }),
   ] }], { ...opts, hide: ['testserver'] });
   assert.deepEqual(out.map(s => s.name), ['SMP-Server']);
