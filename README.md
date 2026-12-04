@@ -74,8 +74,8 @@ mc-api.tore26server.cc {
 ```
 
 nginx: `location / { proxy_pass http://127.0.0.1:8787; }` in einem HTTPS-Serverblock.
-Läuft AMP auf demselben Server, kannst du `AMP_URL` auch auf die interne Adresse setzen,
-z. B. `http://127.0.0.1:8080`.
+`AMP_URL` bitte als öffentliche HTTPS-Adresse angeben (`https://amp.tore26server.cc`).
+`127.0.0.1` funktioniert im Docker-Container nicht, weil das der Container selbst ist.
 
 ## Entwickeln
 
