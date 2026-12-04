@@ -19,7 +19,7 @@ function portOf(inst) {
 /**
  * @param {Array} targets  Antwort von ADSModule/GetInstances
  * @param {{ publicHost: string, hostOverrides?: Record<string,string>, hide?: string[] }} opts
- * @returns {Array<{name,address,running,players,maxPlayers,cpu,ramMB,ramMaxMB}>}
+ * @returns {Array<{name,address,running,players,maxPlayers,cpu,ramMB,ramMaxMB,tps}>}
  */
 export function toPublicServers(targets, { publicHost, hostOverrides = {}, hide = [] }) {
   const hidden = hide.map(h => h.toLowerCase());
@@ -34,6 +34,7 @@ export function toPublicServers(targets, { publicHost, hostOverrides = {}, hide 
       const users = metric(inst, 'Active Users');
       const cpu = metric(inst, 'CPU Usage');
       const ram = metric(inst, 'Memory Usage');
+      const tps = metric(inst, 'TPS', 'Ticks Per Second');
       const port = portOf(inst);
       const host = hostOverrides[name] || hostOverrides[inst.InstanceName] || publicHost;
 
@@ -46,6 +47,7 @@ export function toPublicServers(targets, { publicHost, hostOverrides = {}, hide 
         cpu: num(cpu?.Percent),
         ramMB: num(ram?.RawValue),
         ramMaxMB: num(ram?.MaxValue),
+        tps: num(tps?.RawValue),
       });
     }
   }

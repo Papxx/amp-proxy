@@ -10,6 +10,7 @@ const inst = (o) => ({
     'CPU Usage': { RawValue: 23, MaxValue: 100, Percent: 23 },
     'Memory Usage': { RawValue: 4100, MaxValue: 8192, Percent: 50 },
     'Active Users': { RawValue: 3, MaxValue: 20, Percent: 15 },
+    'TPS': { RawValue: 19.8, MaxValue: 20 },
   },
   ApplicationEndpoints: [{ DisplayName: 'Minecraft Server Address', Endpoint: '0.0.0.0:25567' }],
   ...o,
@@ -20,7 +21,7 @@ test('gibt laufende Minecraft-Server mit Stats aus', () => {
   const out = toPublicServers([{ AvailableInstances: [inst()] }], opts);
   assert.deepEqual(out, [{
     name: 'ProjectInfinity', address: 'amp.tore26server.cc:25567', running: true,
-    players: 3, maxPlayers: 20, cpu: 23, ramMB: 4100, ramMaxMB: 8192,
+    players: 3, maxPlayers: 20, cpu: 23, ramMB: 4100, ramMaxMB: 8192, tps: 19.8,
   }]);
 });
 

@@ -7,7 +7,7 @@ bleiben auf dem Server und kommen nie in den Browser.
 ```
 GET /servers  →  { "updatedAt": "...", "servers": [
   { "name": "ProjectInfinity", "address": "amp.tore26server.cc:25567", "running": true,
-    "players": 3, "maxPlayers": 20, "cpu": 23, "ramMB": 4100, "ramMaxMB": 8192 } ] }
+    "players": 3, "maxPlayers": 20, "cpu": 23, "ramMB": 4100, "ramMaxMB": 8192, "tps": 19.8 } ] }
 GET /health   →  ok
 ```
 
