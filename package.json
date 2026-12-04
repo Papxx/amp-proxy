@@ -1,0 +1,12 @@
+{
+  "name": "amp-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Liest laufende Minecraft-Instanzen aus dem AMP-Panel und gibt gefilterte Stats als JSON aus",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  }
+}

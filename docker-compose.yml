@@ -1,0 +1,15 @@
+services:
+  amp-proxy:
+    # Fertiges Image von GitHub (wird bei jedem Push auf main gebaut).
+    # Lokal selbst bauen statt ziehen: docker compose up -d --build
+    image: ghcr.io/papxx/amp-proxy:latest
+    build: .
+    container_name: amp-proxy
+    restart: unless-stopped
+    env_file: .env
+    # Nur lokal erreichbar: der Reverse Proxy (Caddy/nginx) leitet von außen weiter
+    ports:
+      - "127.0.0.1:8787:8787"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
